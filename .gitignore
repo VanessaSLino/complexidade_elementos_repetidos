@@ -1,0 +1,6 @@
+teste_equivalencia
+experimento
+*.exe
+*.o
+exp.out
+exp.err
