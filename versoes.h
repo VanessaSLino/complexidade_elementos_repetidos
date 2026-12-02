@@ -149,4 +149,9 @@ static int temRepetido_v6(int v[], int n) {
     return 0;
 }
 
+static versao_t VERSOES[7] = {
+    temRepetido_v0, temRepetido_v1, temRepetido_v2, temRepetido_v3,
+    temRepetido_v4, temRepetido_v5, temRepetido_v6
+};
+
 #endif

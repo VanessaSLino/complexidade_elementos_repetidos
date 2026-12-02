@@ -184,4 +184,29 @@ static int c_v6(int v[], int n) {
     P++; return 0;
 }
 
+static versao_t CONTADAS[7] = { c_v0, c_v1, c_v2, c_v3, c_v4, c_v5, c_v6 };
+
+/* T(m) do merge sort da v5 (contagem do c_ordena_v5) */
+static long long T_v5(long long m) {
+    if (m <= 1) return 2;
+    return T_v5(m / 2) + T_v5(m - m / 2) + 15 * m + 28;
+}
+
+/* f(n) de cada versao na entrada sem repetidos (para a v0 isso e o melhor caso) */
+static long long f_formula(int ver, long long n) {
+    switch (ver) {
+        case 0: return 7*n*n + n + 4;
+        case 1: return 7*n*n + n + 3;
+        case 2: return (7*n*n + 3*n + 6) / 2;
+        case 3: return (5*n*n + 5*n + 6) / 2;
+        case 4: return 2*n*n + 5*n + 3;
+        case 5: return T_v5(n) + 11*n + 7;
+        case 6: return 8*n + 4;
+    }
+    return -1;
+}
+
+/* f(n) do pior caso da v0: todos iguais */
+static long long f_v0_pior(long long n) { return 8*n*n + 4; }
+
 #endif
