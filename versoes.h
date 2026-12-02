@@ -129,4 +129,24 @@ static int temRepetido_v5(int v[], int n) {
     return 0;
 }
 
+/* v6 - troca de estrategia: vetor de marcacao com carimbo.
+ * Cada chamada usa um numero novo (chamada) como marca, entao o vetor
+ * nao precisa ser zerado a cada chamada: marca[x] == chamada significa
+ * que x ja apareceu nesta chamada. O vetor static comeca zerado uma vez,
+ * quando o programa carrega. f(n) = 8n + 4  ->  Theta(n) */
+static int marca_v6[K + 1];
+static int chamada_v6 = 0;
+
+static int temRepetido_v6(int v[], int n) {
+    chamada_v6++;
+    for (int i = 0; i < n; i++) {
+        int x = v[i];
+        if (marca_v6[x] == chamada_v6) {
+            return 1;
+        }
+        marca_v6[x] = chamada_v6;
+    }
+    return 0;
+}
+
 #endif

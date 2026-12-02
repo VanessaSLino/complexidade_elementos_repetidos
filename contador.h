@@ -162,4 +162,26 @@ static int c_v5(int v[], int n) {
     return 0;
 }
 
+/* v6: contagem no pior caso (vetor sem repetidos)
+ *   chamada_v6++ ............................. 1
+ *   laco (i = 0, i < n, i++) ................. 1 + (n + 1) + n
+ *   v[i] e x = ............................... 2n
+ *   marca_v6[x] e == ......................... 2n
+ *   marca_v6[x] = ............................ 2n
+ *   return 0 ................................. 1
+ *   total: f(n) = 8n + 4 */
+static int c_marca_v6[K + 1];
+static int c_chamada_v6 = 0;
+
+static int c_v6(int v[], int n) {
+    P++; c_chamada_v6++;
+    for (int i = (P++, 0); (P++, i < n); P++, i++) {
+        int x = (P += 2, v[i]);
+        P += 2;
+        if (c_marca_v6[x] == c_chamada_v6) { P++; return 1; }
+        P += 2; c_marca_v6[x] = c_chamada_v6;
+    }
+    P++; return 0;
+}
+
 #endif
