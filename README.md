@@ -12,6 +12,8 @@ Integrantes:
 - José Érick Domingos Lino Guedes de Araújo
 - Vanessa da Silva Lino
 
+Relatório completo: [Relatório_Elementos_Repetidos.pdf](Relat%C3%B3rio_Elementos_Repetidos.pdf)
+
 ## O problema
 
 A função `temRepetido(v, n)` recebe um vetor e diz se existe algum valor repetido nele (devolve 1) ou não (devolve 0). Os valores ficam entre 0 e K, e nos testes usamos K = 100.000.
