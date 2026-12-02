@@ -26,11 +26,11 @@ Partimos do código disponibilizado no material de instruções (a v0), que comp
 | v1 | para no primeiro repetido (`return 1`) | 7n² + n + 3 | Θ(n²) | 7.001.003 |
 | v2 | j começa em i + 1 (laço triangular) | 3,5n² + 1,5n + 3 | Θ(n²) | 3.501.503 |
 | v3 | tira o teste `i != j` | 2,5n² + 2,5n + 3 | Θ(n²) | 2.502.503 |
-| v4 | laço de fora vai só até n - 1 | 2,5n² + 2,5n | Θ(n²) | 2.502.500 |
-| v5 | guarda `v[i]` numa variável local | 2n² + 5n - 2 | Θ(n²) | 2.004.998 |
-| v6 | vetor de marcação (troca de estratégia) | 8n + 4K + 9 | Θ(n + K) | 408.009 |
+| v4 | guarda `v[i]` numa variável local | 2n² + 5n + 3 | Θ(n²) | 2.005.003 |
+| v5 | ordena uma cópia (merge sort) e compara vizinhos | T(n) + 11n + 7 | Θ(n log n) | 190.619 |
+| v6 | vetor de marcação com carimbo | 8n + 4 | Θ(n) | 8.004 |
 
-Da v1 até a v5 mexemos só no próprio algoritmo. A v6 foi a nossa única troca de estratégia e é a única que muda a classe. A contagem linha por linha de cada versão e as provas de Θ estão no relatório em PDF.
+Da v1 até a v4 mexemos só no próprio algoritmo. A v5 e a v6 são as nossas duas trocas de estratégia e são as que mudam a classe. A contagem de cada versão e as provas de Θ estão no relatório em PDF.
 
 ## Arquivos
 
@@ -57,10 +57,10 @@ O `make teste` roda o teste de equivalência e o `make rodar` roda o experimento
 Sem o make, dá para compilar direto:
 
 ```
-gcc -O2 -falign-loops=32 -o teste_equivalencia teste_equivalencia.c
+gcc -O2 -o teste_equivalencia teste_equivalencia.c
 ./teste_equivalencia
 
-gcc -O2 -falign-loops=32 -o experimento experimento.c
+gcc -O2 -o experimento experimento.c
 ./experimento
 ```
 
@@ -70,7 +70,7 @@ Observação: no Windows sem WSL (MinGW) o código não compila, porque usamos `
 
 ## Resultados
 
-Rodamos tudo num AMD Ryzen 5 5600G, no WSL 2 (Ubuntu), compilando com `gcc -O2 -falign-loops=32`. A entrada foi o pior caso do tema: vetor sem nenhum repetido.
+Rodamos tudo num AMD Ryzen 5 5600G, no WSL 2 (Ubuntu), compilando com `gcc -O2`. A entrada foi o pior caso do tema: vetor sem nenhum repetido.
 
 No teste de equivalência usamos 5.000 vetores aleatórios e mais 13 casos de borda (vetor vazio, um elemento, todos iguais, ordenado, ordem inversa etc.). Todas as versões deram a mesma resposta da v0 em todos eles.
 
@@ -80,17 +80,13 @@ Tempo de cada versão em milissegundos (mediana de 5 execuções):
 
 | n | v0 | v1 | v2 | v3 | v4 | v5 | v6 |
 |---|---|---|---|---|---|---|---|
-| 1.000 | 0,353 | 0,350 | 0,217 | 0,118 | 0,118 | 0,118 | 0,001 |
-| 2.000 | 1,396 | 1,401 | 0,703 | 0,518 | 0,544 | 0,467 | 0,003 |
-| 5.000 | 8,695 | 8,850 | 4,325 | 2,967 | 2,868 | 2,866 | 0,005 |
-| 10.000 | 34,499 | 34,193 | 17,197 | 11,570 | 11,384 | 11,624 | 0,009 |
-| 20.000 | 136,841 | 136,449 | 68,284 | 45,778 | 45,726 | 45,455 | 0,015 |
-| 30.000 | 306,634 | 321,733 | 153,393 | 102,564 | 102,761 | 102,405 | 0,027 |
-| 40.000 | 547,513 | 562,082 | 272,840 | 182,795 | 182,102 | 182,261 | 0,028 |
-| 50.000 | 855,663 | 854,500 | 426,582 | 284,298 | 284,137 | 285,770 | 0,031 |
+| 1.000 | 0,470 | 0,350 | 0,218 | 0,119 | 0,127 | 0,021 | 0,001 |
+| 2.000 | 1,528 | 1,738 | 0,697 | 0,466 | 0,460 | 0,078 | 0,002 |
+| 5.000 | 8,753 | 11,512 | 4,311 | 2,920 | 3,138 | 0,216 | 0,006 |
+| 10.000 | 34,723 | 34,386 | 17,276 | 11,446 | 11,476 | 0,479 | 0,008 |
+| 20.000 | 136,921 | 148,611 | 68,291 | 45,417 | 45,689 | 1,017 | 0,016 |
+| 30.000 | 308,244 | 406,730 | 153,741 | 103,081 | 101,478 | 1,586 | 0,024 |
+| 40.000 | 544,902 | 550,920 | 272,463 | 181,029 | 181,865 | 2,210 | 0,032 |
+| 50.000 | 862,080 | 878,394 | 431,249 | 287,240 | 284,186 | 2,812 | 0,039 |
 
-Em n = 50.000, a v0 levou 855 ms e a v6 levou 0,031 ms, ou seja, a v6 ficou cerca de 27 mil vezes mais rápida. Só com as melhorias do próprio algoritmo (da v0 até a v5) o tempo caiu para mais ou menos um terço.
-
-### Por que usamos -falign-loops=32
-
-Na primeira medição a v4 ficou mais lenta que a v3, mesmo fazendo menos operações. Descobrimos que o compilador tinha colocado o laço da v4 numa posição ruim da memória. Com a opção `-falign-loops=32`, todos os laços ficam alinhados do mesmo jeito e a v4 passou a ter o mesmo tempo da v3. A opção vale para todas as versões.
+Em n = 50.000, a v0 levou 862 ms e a v6 levou 0,039 ms, ou seja, a v6 ficou cerca de 22 mil vezes mais rápida. Só com as melhorias do próprio algoritmo (da v0 até a v4) o tempo caiu para mais ou menos um terço; as maiores quedas vieram das trocas de estratégia (v5 e v6).
