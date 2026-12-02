@@ -12,7 +12,7 @@ Integrantes:
 - José Érick Domingos Lino Guedes de Araújo
 - Vanessa da Silva Lino
 
-Relatório completo: [Relatório_Elementos_Repetidos.pdf](Relat%C3%B3rio_Elementos_Repetidos.pdf)
+Relatório completo: [Relatório_Elementos_Repetidos.pdf](Relato%CC%81rio_Elementos_Repetidos.pdf)
 
 ## O problema
 
